@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Our Services{% endblock %}
+{% block nav_class %}solid{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a><span class="breadcrumb-sep">/</span><span>Services</span></div>
+    <div class="label">What We Offer</div>
+    <h1>AI-Powered Software Solutions</h1>
+    <p>Comprehensive AI capabilities designed to accelerate digital transformation across every sector.</p>
+  </div>
+</div>
+<section class="section">
+  <div class="container">
+    {% if services %}
+    <div class="cards-grid">
+      {% for svc in services %}
+      <div class="service-card">
+        <div class="service-icon"><i class="fa fa-{{ svc.icon }}"></i></div>
+        <h3>{{ svc.title }}</h3>
+        <p>{{ svc.full_description|truncatewords:40 }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="cards-grid">
+      <div class="service-card"><div class="service-icon"><i class="fa fa-robot"></i></div><h3>AI Virtual Assistants</h3><p>Deploy intelligent chatbots and virtual agents that understand context and deliver human-like responses. Our assistants integrate with your existing CRM, ticketing and knowledge systems to resolve queries autonomously — escalating to human agents only when necessary.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fa fa-gears"></i></div><h3>Intelligent Process Automation</h3><p>Combine Robotic Process Automation with AI to handle complex, decision-heavy workflows. From invoice processing to HR onboarding, our solutions reduce manual effort by up to 80% while improving accuracy and compliance.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fa fa-chart-line"></i></div><h3>Predictive Analytics</h3><p>Transform raw data into actionable foresight. Our ML models analyse historical patterns to forecast demand, detect churn, optimise pricing and identify risks — giving your business a decisive competitive advantage.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fa fa-brain"></i></div><h3>Natural Language Processing</h3><p>Extract structure and meaning from unstructured text at enterprise scale. Applications include document classification, sentiment analysis, entity extraction, and intelligent search across internal knowledge bases.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fa fa-shield-halved"></i></div><h3>AI-Driven Security</h3><p>Protect your digital estate with machine learning-powered threat detection. Our systems analyse network behaviour, user activity and log data in real-time — identifying anomalies and responding to incidents faster than any human team.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fa fa-eye"></i></div><h3>Computer Vision</h3><p>Automate visual data interpretation for quality control, defect detection, document processing and more. Our deep learning models achieve industry-leading accuracy across manufacturing, healthcare and logistics applications.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fa fa-database"></i></div><h3>Data Engineering & MLOps</h3><p>Build robust data pipelines and ML infrastructure. We architect scalable data platforms, model training pipelines, and deployment frameworks that keep your AI systems performant, monitored and continuously improving.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fa fa-people-group"></i></div><h3>AI Strategy Consulting</h3><p>Start your AI journey with confidence. Our consultants assess your current capabilities, identify high-impact use cases, build business cases and design implementation roadmaps tailored to your industry and objectives.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fa fa-code"></i></div><h3>Custom AI Development</h3><p>Every business is unique. We design and build bespoke AI solutions — from prototype to production — using state-of-the-art frameworks, rigorous testing and enterprise-grade security and compliance standards.</p></div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+<section class="cta-section">
+  <div class="container">
+    <h2>Not Sure Which Solution Fits?</h2>
+    <p>Our consultants will assess your needs and recommend the most impactful AI solution for your business.</p>
+    <div class="cta-actions">
+      <a href="{% url 'contact' %}" class="btn btn-gold">Schedule a Consultation</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

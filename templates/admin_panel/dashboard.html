@@ -1,0 +1,102 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-icon blue"><i class="fa fa-inbox"></i></div>
+    <div class="stat-info">
+      <div class="stat-val">{{ stats.inquiries }}</div>
+      <div class="stat-lbl">Total Inquiries</div>
+      {% if stats.unread %}<div class="stat-sub alert"><i class="fa fa-circle fa-xs"></i> {{ stats.unread }} unread</div>{% else %}<div class="stat-sub up">All read</div>{% endif %}
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon gold"><i class="fa fa-gears"></i></div>
+    <div class="stat-info"><div class="stat-val">{{ stats.services }}</div><div class="stat-lbl">Services</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon green"><i class="fa fa-diagram-project"></i></div>
+    <div class="stat-info"><div class="stat-val">{{ stats.projects }}</div><div class="stat-lbl">Projects</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon purple"><i class="fa fa-newspaper"></i></div>
+    <div class="stat-info"><div class="stat-val">{{ stats.articles }}</div><div class="stat-lbl">Articles</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon teal"><i class="fa fa-calendar"></i></div>
+    <div class="stat-info"><div class="stat-val">{{ stats.events }}</div><div class="stat-lbl">Events</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon red"><i class="fa fa-star"></i></div>
+    <div class="stat-info"><div class="stat-val">{{ stats.feedbacks }}</div><div class="stat-lbl">Reviews</div></div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;align-items:start">
+
+  <div class="chart-card">
+    <div class="chart-header"><h3>Inquiries Over Time</h3></div>
+    <div class="chart-body">
+      <div class="bar-chart" id="inquiries-chart">
+        <div style="width:100%;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:.85rem;height:160px">No data yet</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-header"><h3>Quick Links</h3></div>
+    <div style="padding:1rem">
+      <div style="display:flex;flex-direction:column;gap:.5rem">
+        <a href="{% url 'service_create' %}" class="topbar-btn topbar-btn-outline" style="justify-content:flex-start"><i class="fa fa-plus"></i> Add Service</a>
+        <a href="{% url 'project_create' %}" class="topbar-btn topbar-btn-outline" style="justify-content:flex-start"><i class="fa fa-plus"></i> Add Project</a>
+        <a href="{% url 'article_create' %}" class="topbar-btn topbar-btn-outline" style="justify-content:flex-start"><i class="fa fa-plus"></i> Add Article</a>
+        <a href="{% url 'event_create' %}" class="topbar-btn topbar-btn-outline" style="justify-content:flex-start"><i class="fa fa-plus"></i> Add Event</a>
+        <a href="{% url 'feedback_create' %}" class="topbar-btn topbar-btn-outline" style="justify-content:flex-start"><i class="fa fa-plus"></i> Add Feedback</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if recent_inquiries %}
+<div class="table-card" style="margin-top:1.5rem">
+  <div class="table-header">
+    <h3>Recent Inquiries</h3>
+    <a href="{% url 'admin_inquiries' %}" class="topbar-btn topbar-btn-outline">View All</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Name</th><th>Company</th><th>Country</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for inq in recent_inquiries %}
+        <tr>
+          <td><strong>{{ inq.name }}</strong><br><span style="font-size:.78rem;color:var(--text-muted)">{{ inq.email }}</span></td>
+          <td>{{ inq.company }}</td>
+          <td>{{ inq.country }}</td>
+          <td class="td-muted">{{ inq.submitted_at|date:"d M Y" }}</td>
+          <td>{% if not inq.is_read %}<span class="badge badge-new">New</span>{% else %}<span class="badge badge-read">Read</span>{% endif %}</td>
+          <td><a href="{% url 'admin_inquiry_detail' inq.pk %}" class="action-btn action-btn-view"><i class="fa fa-eye"></i> View</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const data = {{ monthly_data|safe }};
+if(data.length){
+  const chart = document.getElementById('inquiries-chart');
+  chart.innerHTML='';
+  const max = Math.max(...data.map(d=>d.count),1);
+  data.forEach(d=>{
+    const pct = Math.round((d.count/max)*100);
+    chart.innerHTML+=`<div class="bar-wrap"><div class="bar-val">${d.count}</div><div class="bar" style="height:${Math.max(pct,4)}%"></div><div class="bar-label">${d.month}</div></div>`;
+  });
+}
+</script>
+{% endblock %}

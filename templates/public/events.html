@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block title %}Events & Gallery{% endblock %}
+{% block nav_class %}solid{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a><span class="breadcrumb-sep">/</span><span>Events</span></div>
+    <div class="label">Events &amp; Community</div>
+    <h1>Events &amp; Gallery</h1>
+    <p>Demonstrations, conferences and workshops that bring AI innovation to life.</p>
+  </div>
+</div>
+
+{% if upcoming %}
+<section class="section">
+  <div class="container">
+    <div class="section-header"><div class="label">Coming Up</div><h2>Upcoming Events</h2><div class="divider"></div></div>
+    <div class="cards-grid">
+      {% for event in upcoming %}
+      <div class="card">
+        <div class="card-img">
+          {% if event.image %}<img src="{{ event.image.url }}" alt="{{ event.title }}">
+          {% else %}<div style="width:100%;height:100%;background:linear-gradient(135deg,#0A1628,#1E3460);display:flex;align-items:center;justify-content:center"><i class="fa fa-calendar-star" style="font-size:2.5rem;color:rgba(201,168,76,.5)"></i></div>{% endif %}
+        </div>
+        <div class="card-body">
+          <span class="badge badge-upcoming">Upcoming</span>
+          <h3 style="margin-top:.75rem">{{ event.title }}</h3>
+          <p>{{ event.description|truncatewords:20 }}</p>
+          <div style="margin-top:1rem;display:flex;flex-direction:column;gap:.4rem">
+            <div style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--text-muted)"><i class="fa fa-calendar"></i> {{ event.event_date|date:"d F Y, H:i" }}</div>
+            <div style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--text-muted)"><i class="fa fa-location-dot"></i> {{ event.location }}</div>
+          </div>
+        </div>
+        <div class="card-footer"><span></span><a href="{% url 'contact' %}" class="btn btn-primary btn-sm">Register Interest</a></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if past %}
+<section class="section bg-off-white">
+  <div class="container">
+    <div class="section-header"><div class="label">Archive</div><h2>Past Events</h2><div class="divider"></div></div>
+    <div class="cards-grid">
+      {% for event in past %}
+      <div class="card">
+        <div class="card-img">
+          {% if event.image %}<img src="{{ event.image.url }}" alt="{{ event.title }}">
+          {% else %}<div style="width:100%;height:100%;background:var(--grey-100);display:flex;align-items:center;justify-content:center"><i class="fa fa-images" style="font-size:2rem;color:var(--grey-400)"></i></div>{% endif %}
+        </div>
+        <div class="card-body">
+          <span class="badge badge-past">Past</span>
+          <h3 style="margin-top:.75rem">{{ event.title }}</h3>
+          <p>{{ event.description|truncatewords:18 }}</p>
+          <div style="margin-top:1rem;font-size:.85rem;color:var(--text-muted)"><i class="fa fa-calendar"></i> {{ event.event_date|date:"d F Y" }} &nbsp;·&nbsp; <i class="fa fa-location-dot"></i> {{ event.location }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if gallery %}
+<section class="section">
+  <div class="container">
+    <div class="section-header"><div class="label">Gallery</div><h2>Photo Gallery</h2><div class="divider"></div></div>
+    <div class="gallery-grid">
+      {% for img in gallery %}
+      <div class="gallery-item"><img src="{{ img.image.url }}" alt="{{ img.title|default:'Gallery image' }}" loading="lazy"></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% else %}
+<section class="section">
+  <div class="container">
+    <div class="section-header"><div class="label">Gallery</div><h2>Photo Gallery</h2><div class="divider"></div></div>
+    <div class="gallery-grid">
+      {% for i in "12345678" %}
+      <div class="gallery-item"><div class="gallery-placeholder"><i class="fa fa-image"></i></div></div>
+      {% endfor %}
+    </div>
+    <p class="text-center text-muted mt-3" style="font-size:.9rem">Gallery images will appear here once uploaded.</p>
+  </div>
+</section>
+{% endif %}
+
+{% if not upcoming and not past %}
+<section class="section"><div class="container"><div class="no-items"><i class="fa fa-calendar" style="font-size:3rem;color:var(--grey-200);display:block;margin-bottom:1rem"></i>No events scheduled yet. Check back soon.</div></div></section>
+{% endif %}
+{% endblock %}

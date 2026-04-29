@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Our Projects{% endblock %}
+{% block nav_class %}solid{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a><span class="breadcrumb-sep">/</span><span>Projects</span></div>
+    <div class="label">Case Studies</div>
+    <h1>Past Projects &amp; Solutions</h1>
+    <p>Proven AI implementations across industries. Real challenges, real results.</p>
+  </div>
+</div>
+<section class="section">
+  <div class="container">
+    {% if projects %}
+    <div class="cards-grid">
+      {% for project in projects %}
+      <div class="card">
+        <div class="card-img">
+          {% if project.image %}<img src="{{ project.image.url }}" alt="{{ project.title }}">
+          {% else %}<div style="width:100%;height:100%;background:linear-gradient(135deg,#0A1628,#1E3460);display:flex;align-items:center;justify-content:center"><i class="fa fa-diagram-project" style="font-size:2rem;color:rgba(201,168,76,.5)"></i></div>{% endif %}
+        </div>
+        <div class="card-body">
+          <span class="card-tag">{{ project.get_industry_display }}</span>
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.short_description|truncatewords:22 }}</p>
+          {% if project.technologies %}<div style="margin-top:.875rem;display:flex;flex-wrap:wrap;gap:.35rem">{% for tech in project.get_technologies_list %}<span class="tag">{{ tech }}</span>{% endfor %}</div>{% endif %}
+        </div>
+        <div class="card-footer">
+          <span class="text-muted" style="font-size:.82rem"><i class="fa fa-building fa-xs"></i> {{ project.client_name }}</span>
+          <a href="{% url 'project_detail' project.slug %}" class="read-more">View Case Study <i class="fa fa-arrow-right fa-xs"></i></a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-items"><i class="fa fa-folder-open" style="font-size:3rem;color:var(--grey-200);display:block;margin-bottom:1rem"></i>No projects available yet.</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Client Reviews{% endblock %}
+{% block nav_class %}solid{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a><span class="breadcrumb-sep">/</span><span>Reviews</span></div>
+    <div class="label">Client Testimonials</div>
+    <h1>What Our Clients Say</h1>
+    <p>Honest feedback from the organisations we've partnered with to deliver AI transformation.</p>
+  </div>
+</div>
+<section class="section">
+  <div class="container">
+    {% if total %}
+    <div style="background:var(--off-white);border-radius:12px;padding:2.5rem;margin-bottom:3rem;display:flex;align-items:center;gap:3rem;flex-wrap:wrap">
+      <div style="text-align:center">
+        <div style="font-family:'Playfair Display',serif;font-size:4rem;font-weight:700;color:var(--navy);line-height:1">{{ avg_rating }}</div>
+        <div class="stars" style="font-size:1.4rem;margin:.5rem 0">{% for i in "12345" %}{% if forloop.counter <= avg_rating|floatformat:"0"|add:"0" %}★{% else %}☆{% endif %}{% endfor %}</div>
+        <div style="font-size:.85rem;color:var(--text-muted)">{{ total }} review{{ total|pluralize }}</div>
+      </div>
+      <div style="flex:1;min-width:200px">
+        {% for star in "54321" %}
+        {% with star_int=star|add:"0" %}
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem">
+          <span style="font-size:.8rem;color:var(--text-muted);width:30px">{{ star }}★</span>
+          <div style="flex:1;height:8px;background:var(--grey-200);border-radius:4px;overflow:hidden">
+            <div style="height:100%;background:var(--gold);border-radius:4px;width:{% widthratio rating_dist|default:"0" total 100 %}%"></div>
+          </div>
+        </div>
+        {% endwith %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% if feedbacks %}
+    <div class="cards-grid">
+      {% for fb in feedbacks %}
+      <div class="testimonial-card">
+        <div class="stars">{% for i in "12345" %}{% if forloop.counter <= fb.rating %}★{% else %}☆{% endif %}{% endfor %}</div>
+        <blockquote>"{{ fb.review }}"</blockquote>
+        <div class="reviewer">
+          <div class="reviewer-avatar">{% if fb.avatar %}<img src="{{ fb.avatar.url }}" alt="">{% else %}{{ fb.client_name|first|upper }}{% endif %}</div>
+          <div><div class="reviewer-name">{{ fb.client_name }}</div><div class="reviewer-role">{% if fb.role %}{{ fb.role }}, {% endif %}{{ fb.company }}</div></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-items"><i class="fa fa-star" style="font-size:3rem;color:var(--grey-200);display:block;margin-bottom:1rem"></i>No reviews yet.</div>
+    {% endif %}
+  </div>
+</section>
+<section class="cta-section">
+  <div class="container">
+    <h2>Join Our Growing Client Base</h2>
+    <p>Ready to experience the difference AI-powered solutions can make for your business?</p>
+    <div class="cta-actions"><a href="{% url 'contact' %}" class="btn btn-gold">Get in Touch</a></div>
+  </div>
+</section>
+{% endblock %}

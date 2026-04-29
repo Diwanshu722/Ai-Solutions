@@ -1,0 +1,35 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% block title %}Inquiry — {{ inquiry.name }}{% endblock %}
+{% block page_title %}Inquiry Detail{% endblock %}
+{% block topbar_actions %}
+<a href="{% url 'admin_inquiries' %}" class="topbar-btn topbar-btn-outline"><i class="fa fa-arrow-left"></i> Back</a>
+{% endblock %}
+{% block content %}
+<div style="max-width:700px">
+  <div class="form-section">
+    <div class="form-section-header" style="display:flex;justify-content:space-between;align-items:center">
+      <h3>{{ inquiry.name }}</h3>
+      {% if not inquiry.is_read %}<span class="badge badge-new">New</span>{% else %}<span class="badge badge-read">Read</span>{% endif %}
+    </div>
+    <div class="form-section-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+        <div><div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);font-weight:600;margin-bottom:.3rem">Full Name</div><div>{{ inquiry.name }}</div></div>
+        <div><div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);font-weight:600;margin-bottom:.3rem">Email</div><div><a href="mailto:{{ inquiry.email }}">{{ inquiry.email }}</a></div></div>
+        <div><div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);font-weight:600;margin-bottom:.3rem">Phone</div><div>{{ inquiry.phone }}</div></div>
+        <div><div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);font-weight:600;margin-bottom:.3rem">Company</div><div>{{ inquiry.company }}</div></div>
+        <div><div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);font-weight:600;margin-bottom:.3rem">Country</div><div>{{ inquiry.country }}</div></div>
+        <div><div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);font-weight:600;margin-bottom:.3rem">Job Title</div><div>{{ inquiry.job_title }}</div></div>
+        <div><div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);font-weight:600;margin-bottom:.3rem">Submitted</div><div>{{ inquiry.submitted_at|date:"d F Y, H:i" }}</div></div>
+      </div>
+      <div style="margin-top:1.5rem">
+        <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);font-weight:600;margin-bottom:.5rem">Job / Project Details</div>
+        <div style="background:var(--grey-50);border-radius:6px;padding:1.25rem;font-size:.9rem;line-height:1.7;border:1px solid var(--grey-200)">{{ inquiry.job_details }}</div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;gap:.75rem">
+    <a href="mailto:{{ inquiry.email }}" class="topbar-btn topbar-btn-primary"><i class="fa fa-envelope"></i> Reply by Email</a>
+    <form method="post" action="{% url 'admin_inquiry_delete' inquiry.pk %}">{% csrf_token %}<button type="submit" class="topbar-btn" style="background:#c0392b;color:#fff;border-color:#c0392b" onclick="return confirm('Delete this inquiry permanently?')"><i class="fa fa-trash"></i> Delete</button></form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% block title %}Services{% endblock %}
+{% block page_title %}Manage Services{% endblock %}
+{% block topbar_actions %}
+<a href="{% url 'service_create' %}" class="topbar-btn topbar-btn-primary"><i class="fa fa-plus"></i> Add New</a>
+{% endblock %}
+{% block content %}
+<div class="table-card">
+  <div class="table-header"><h3>All Services ({{ items.count }})</h3></div>
+  <div class="table-wrap">
+    {% if items %}
+    <table>
+      <thead><tr><th>Title / Name</th><th>Status / Info</th><th>Date</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td><strong>{{ item }}</strong></td>
+          <td class="td-muted">
+            {% if item.is_published is not None %}{% if item.is_published %}<span class="badge badge-published">Published</span>{% else %}<span class="badge badge-draft">Draft</span>{% endif %}{% endif %}
+            {% if item.is_featured %}<span class="badge badge-gold">Featured</span>{% endif %}
+            {% if item.is_upcoming is not None %}{% if item.is_upcoming %}<span class="badge badge-upcoming">Upcoming</span>{% else %}<span class="badge badge-past">Past</span>{% endif %}{% endif %}
+            {% if item.rating %}<span>{{ item.rating }}&#9733;</span>{% endif %}
+          </td>
+          <td class="td-muted">{% if item.created_at %}{{ item.created_at|date:"d M Y" }}{% elif item.uploaded_at %}{{ item.uploaded_at|date:"d M Y" }}{% else %}&mdash;{% endif %}</td>
+          <td><div class="actions">
+            <a href="{% url 'service_edit' item.pk %}" class="action-btn action-btn-edit"><i class="fa fa-pen"></i> Edit</a>
+            <form method="post" action="{% url 'service_delete' item.pk %}" style="display:inline">{% csrf_token %}<button type="submit" class="action-btn action-btn-delete" onclick="return confirm('Delete this item permanently?')"><i class="fa fa-trash"></i></button></form>
+          </div></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div style="padding:3rem;text-align:center;color:var(--text-muted)">
+      <i class="fa fa-inbox" style="font-size:2.5rem;display:block;margin-bottom:1rem;color:var(--grey-200)"></i>
+      No services yet. <a href="{% url 'service_create' %}">Add the first one.</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

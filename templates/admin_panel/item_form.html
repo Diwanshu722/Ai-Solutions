@@ -1,0 +1,37 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% block title %}{{ action }} {{ item_name }}{% endblock %}
+{% block page_title %}{{ action }} {{ item_name }}{% endblock %}
+{% block topbar_actions %}
+<a href="javascript:history.back()" class="topbar-btn topbar-btn-outline"><i class="fa fa-arrow-left"></i> Back</a>
+{% endblock %}
+{% block content %}
+<div class="form-page">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="form-section">
+      <div class="form-section-header"><h3>{{ action }} {{ item_name }}</h3></div>
+      <div class="form-section-body">
+        {% for field in form %}
+        <div class="form-group {% if field.field.widget.input_type == 'checkbox' %}checkbox-row{% endif %}">
+          {% if field.field.widget.input_type == 'checkbox' %}
+            {{ field }} <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {% else %}
+            <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+            {{ field }}
+          {% endif %}
+          {% if field.help_text %}<div class="help-text">{{ field.help_text }}</div>{% endif %}
+          {{ field.errors }}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="topbar-btn topbar-btn-primary"><i class="fa fa-floppy-disk"></i> {{ action }} {{ item_name }}</button>
+      <a href="javascript:history.back()" class="topbar-btn topbar-btn-outline">Cancel</a>
+      {% if action == 'Edit' and item %}
+      <form method="post" action="" style="margin-left:auto" id="delete-form">{% csrf_token %}</form>
+      {% endif %}
+    </div>
+  </form>
+</div>
+{% endblock %}

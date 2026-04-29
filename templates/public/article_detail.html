@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block nav_class %}solid{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a><span class="breadcrumb-sep">/</span><a href="{% url 'articles' %}">Insights</a><span class="breadcrumb-sep">/</span><span>Article</span></div>
+    <span class="card-tag" style="margin-bottom:1rem">{{ article.category }}</span>
+    <h1>{{ article.title }}</h1>
+    <p style="color:rgba(255,255,255,.55);margin-top:1rem">By {{ article.author }} &nbsp;·&nbsp; {{ article.published_at|date:"d F Y" }} &nbsp;·&nbsp; {{ article.read_time }} min read</p>
+  </div>
+</div>
+<section class="section">
+  <div class="container" style="max-width:800px">
+    {% if article.image %}<img src="{{ article.image.url }}" alt="{{ article.title }}" style="border-radius:12px;margin-bottom:2.5rem;width:100%">{% endif %}
+    <div style="font-size:1.05rem;line-height:1.85;color:var(--text-body)">{{ article.content|linebreaks }}</div>
+    <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--grey-200);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+      <a href="{% url 'articles' %}" class="btn btn-outline"><i class="fa fa-arrow-left"></i> Back to Insights</a>
+      <a href="{% url 'contact' %}" class="btn btn-gold">Discuss with Us</a>
+    </div>
+    {% if related %}
+    <div style="margin-top:4rem">
+      <h3 style="margin-bottom:1.5rem">More Articles</h3>
+      <div class="cards-grid">
+        {% for a in related %}
+        <div class="card"><div class="card-body"><span class="card-tag">{{ a.category }}</span><h3>{{ a.title }}</h3></div><div class="card-footer"><span></span><a href="{% url 'article_detail' a.slug %}" class="read-more">Read <i class="fa fa-arrow-right fa-xs"></i></a></div></div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

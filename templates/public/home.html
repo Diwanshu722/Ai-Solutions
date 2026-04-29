@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% block title %}AI-Powered Business Solutions{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge"><i class="fa fa-circle-dot fa-xs"></i>&nbsp; Trusted by 150+ enterprises globally</div>
+        <h1>Transforming Business with <em>Intelligent AI</em> Solutions</h1>
+        <p>We build AI-powered software that automates workflows, enhances customer experiences, and drives measurable growth — from virtual assistants to predictive analytics.</p>
+        <div class="hero-actions">
+          <a href="{% url 'contact' %}" class="btn btn-gold"><i class="fa fa-rocket"></i> Start Your Project</a>
+          <a href="{% url 'projects' %}" class="btn btn-outline-white">View Our Work</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-stack">
+          <div class="floating-card main">
+            <span class="fc-metric">98%</span>
+            <div class="fc-label">Client Satisfaction Rate</div>
+            <div class="fc-bar"><div class="fc-bar-fill" style="width:98%"></div></div>
+          </div>
+          <div class="floating-mini"><div class="mini-icon">⚡</div><div class="mini-val">3x Faster</div><div class="mini-lbl">Deployment Speed</div></div>
+          <div class="floating-mini"><div class="mini-icon">🌍</div><div class="mini-val">32 Countries</div><div class="mini-lbl">Global Reach</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item"><span class="stat-number" data-target="{{ stats.clients }}" data-suffix="+">0+</span><div class="stat-label">Enterprise Clients</div></div>
+      <div class="stat-item"><span class="stat-number" data-target="{{ stats.projects }}" data-suffix="+">0+</span><div class="stat-label">Projects Delivered</div></div>
+      <div class="stat-item"><span class="stat-number" data-target="{{ stats.countries }}" data-suffix="">0</span><div class="stat-label">Countries Served</div></div>
+      <div class="stat-item"><span class="stat-number" data-target="{{ stats.satisfaction }}" data-suffix="%">0%</span><div class="stat-label">Client Satisfaction</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">What We Do</div>
+      <h2>AI Solutions Built for Business Impact</h2>
+      <div class="divider"></div>
+      <p>From intelligent automation to natural language processing, our solutions are engineered to solve real business challenges at scale.</p>
+    </div>
+    {% if services %}
+    <div class="cards-grid">
+      {% for svc in services %}
+      <div class="service-card animate-in">
+        <div class="service-icon"><i class="fa fa-{{ svc.icon }}"></i></div>
+        <h3>{{ svc.title }}</h3>
+        <p>{{ svc.short_description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="cards-grid">
+      <div class="service-card animate-in"><div class="service-icon"><i class="fa fa-robot"></i></div><h3>AI Virtual Assistants</h3><p>Deploy intelligent chatbots and virtual agents that understand context and resolve customer queries 24/7 with human-like conversation.</p></div>
+      <div class="service-card animate-in"><div class="service-icon"><i class="fa fa-gears"></i></div><h3>Process Automation</h3><p>Automate repetitive workflows to reduce operational costs, eliminate human error and free your teams for higher-value strategic work.</p></div>
+      <div class="service-card animate-in"><div class="service-icon"><i class="fa fa-chart-line"></i></div><h3>Predictive Analytics</h3><p>Leverage machine learning models to forecast demand, identify risks and uncover hidden growth opportunities in your data.</p></div>
+      <div class="service-card animate-in"><div class="service-icon"><i class="fa fa-brain"></i></div><h3>Natural Language Processing</h3><p>Extract meaning and intent from unstructured text — emails, documents, reviews — at enterprise scale with high accuracy.</p></div>
+      <div class="service-card animate-in"><div class="service-icon"><i class="fa fa-shield-halved"></i></div><h3>AI Security Solutions</h3><p>Proactively protect your infrastructure with AI-powered threat detection, anomaly analysis and intelligent incident response.</p></div>
+      <div class="service-card animate-in"><div class="service-icon"><i class="fa fa-eye"></i></div><h3>Computer Vision</h3><p>Automate visual inspection, quality control and image-based data extraction using state-of-the-art deep learning models.</p></div>
+    </div>
+    {% endif %}
+    <div class="text-center mt-4"><a href="{% url 'services' %}" class="btn btn-outline">View All Services <i class="fa fa-arrow-right"></i></a></div>
+  </div>
+</section>
+
+{% if projects %}
+<section class="section bg-off-white">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Our Work</div>
+      <h2>Featured Case Studies</h2>
+      <div class="divider"></div>
+      <p>Real results from real implementations. Explore how we've helped organisations transform with AI.</p>
+    </div>
+    <div class="cards-grid">
+      {% for project in projects %}
+      <div class="card animate-in">
+        <div class="card-img">
+          {% if project.image %}<img src="{{ project.image.url }}" alt="{{ project.title }}">
+          {% else %}<div style="width:100%;height:100%;background:linear-gradient(135deg,#0A1628,#1E3460);display:flex;align-items:center;justify-content:center"><i class="fa fa-folder-open" style="font-size:2rem;color:rgba(201,168,76,.5)"></i></div>{% endif %}
+        </div>
+        <div class="card-body">
+          <span class="card-tag">{{ project.get_industry_display }}</span>
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.short_description|truncatewords:20 }}</p>
+        </div>
+        <div class="card-footer">
+          <span class="text-muted" style="font-size:.82rem">{{ project.client_name }}</span>
+          <a href="{% url 'project_detail' project.slug %}" class="read-more">Read more <i class="fa fa-arrow-right fa-xs"></i></a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-4"><a href="{% url 'projects' %}" class="btn btn-primary">All Projects <i class="fa fa-arrow-right"></i></a></div>
+  </div>
+</section>
+{% endif %}
+
+{% if feedbacks %}
+<section class="section">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="label">Client Feedback</div>
+      <h2>What Our Clients Say</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="cards-grid">
+      {% for fb in feedbacks %}
+      <div class="testimonial-card animate-in">
+        <div class="stars">{% for i in "12345" %}{% if forloop.counter <= fb.rating %}★{% else %}☆{% endif %}{% endfor %}</div>
+        <blockquote>"{{ fb.review|truncatewords:30 }}"</blockquote>
+        <div class="reviewer">
+          <div class="reviewer-avatar">{% if fb.avatar %}<img src="{{ fb.avatar.url }}" alt="">{% else %}{{ fb.client_name|first|upper }}{% endif %}</div>
+          <div><div class="reviewer-name">{{ fb.client_name }}</div><div class="reviewer-role">{% if fb.role %}{{ fb.role }}, {% endif %}{{ fb.company }}</div></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-4"><a href="{% url 'feedback' %}" class="btn btn-outline">All Reviews</a></div>
+  </div>
+</section>
+{% endif %}
+
+{% if articles %}
+<section class="section bg-off-white">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Insights</div>
+      <h2>Latest Articles & Thinking</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="cards-grid">
+      {% for article in articles %}
+      <div class="card animate-in">
+        <div class="card-img">
+          {% if article.image %}<img src="{{ article.image.url }}" alt="">
+          {% else %}<div style="width:100%;height:100%;background:linear-gradient(135deg,var(--grey-100),var(--grey-200));display:flex;align-items:center;justify-content:center"><i class="fa fa-newspaper" style="font-size:2rem;color:var(--grey-400)"></i></div>{% endif %}
+        </div>
+        <div class="card-body">
+          <span class="card-tag">{{ article.category }}</span>
+          <h3>{{ article.title }}</h3>
+          <p>{{ article.excerpt|truncatewords:18 }}</p>
+        </div>
+        <div class="card-footer">
+          <span class="tag">{{ article.read_time }} min read</span>
+          <a href="{% url 'article_detail' article.slug %}" class="read-more">Read <i class="fa fa-arrow-right fa-xs"></i></a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-4"><a href="{% url 'articles' %}" class="btn btn-outline">All Articles <i class="fa fa-arrow-right"></i></a></div>
+  </div>
+</section>
+{% endif %}
+
+<section class="cta-section">
+  <div class="container">
+    <div class="label">Get Started</div>
+    <h2>Ready to Transform Your Business?</h2>
+    <p>Tell us about your challenge. Our team will design a tailored AI solution to meet your specific needs and goals.</p>
+    <div class="cta-actions">
+      <a href="{% url 'contact' %}" class="btn btn-gold"><i class="fa fa-envelope"></i> Contact Our Team</a>
+      <a href="{% url 'services' %}" class="btn btn-outline-white">Explore Services</a>
+    </div>
+  </div>
+</section>
+
+<style>.animate-in{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}.animate-in.visible{opacity:1;transform:translateY(0)}</style>
+{% endblock %}

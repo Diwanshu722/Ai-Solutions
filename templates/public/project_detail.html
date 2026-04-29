@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block nav_class %}solid{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a><span class="breadcrumb-sep">/</span><a href="{% url 'projects' %}">Projects</a><span class="breadcrumb-sep">/</span><span>{{ project.title }}</span></div>
+    <span class="card-tag" style="margin-bottom:1rem">{{ project.get_industry_display }}</span>
+    <h1>{{ project.title }}</h1>
+    <p>{{ project.short_description }}</p>
+  </div>
+</div>
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:3rem;align-items:start">
+      <div>
+        {% if project.image %}<img src="{{ project.image.url }}" alt="{{ project.title }}" style="border-radius:12px;margin-bottom:2rem;width:100%">{% endif %}
+        <p>{{ project.full_description }}</p>
+        {% if project.challenge %}<h3 style="margin-top:2rem">The Challenge</h3><p style="margin-top:.75rem">{{ project.challenge }}</p>{% endif %}
+        {% if project.solution %}<h3 style="margin-top:2rem">Our Solution</h3><p style="margin-top:.75rem">{{ project.solution }}</p>{% endif %}
+        {% if project.outcome %}<h3 style="margin-top:2rem">The Outcome</h3><p style="margin-top:.75rem">{{ project.outcome }}</p>{% endif %}
+      </div>
+      <div>
+        <div style="background:var(--off-white);border-radius:12px;padding:2rem;position:sticky;top:6rem">
+          <h4 style="margin-bottom:1.25rem">Project Details</h4>
+          <div style="display:flex;flex-direction:column;gap:.875rem">
+            <div><div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);font-weight:600">Client</div><div style="font-weight:500;margin-top:.2rem">{{ project.client_name }}</div></div>
+            <div><div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);font-weight:600">Industry</div><div style="font-weight:500;margin-top:.2rem">{{ project.get_industry_display }}</div></div>
+            <div><div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);font-weight:600">Year</div><div style="font-weight:500;margin-top:.2rem">{{ project.year }}</div></div>
+            {% if project.technologies %}
+            <div><div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);font-weight:600;margin-bottom:.5rem">Technologies</div><div style="display:flex;flex-wrap:wrap;gap:.35rem">{% for tech in project.get_technologies_list %}<span class="tag">{{ tech }}</span>{% endfor %}</div></div>
+            {% endif %}
+          </div>
+          <a href="{% url 'contact' %}" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:1.5rem">Start a Similar Project</a>
+        </div>
+      </div>
+    </div>
+    {% if related %}
+    <div style="margin-top:4rem">
+      <h2 style="margin-bottom:2rem">Related Projects</h2>
+      <div class="cards-grid">
+        {% for p in related %}
+        <div class="card">
+          <div class="card-body"><span class="card-tag">{{ p.get_industry_display }}</span><h3>{{ p.title }}</h3><p>{{ p.short_description|truncatewords:15 }}</p></div>
+          <div class="card-footer"><span></span><a href="{% url 'project_detail' p.slug %}" class="read-more">View <i class="fa fa-arrow-right fa-xs"></i></a></div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

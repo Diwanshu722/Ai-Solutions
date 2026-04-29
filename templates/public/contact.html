@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block title %}Contact Us{% endblock %}
+{% block nav_class %}solid{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a><span class="breadcrumb-sep">/</span><span>Contact</span></div>
+    <div class="label">Get In Touch</div>
+    <h1>Tell Us About Your Project</h1>
+    <p>Complete the form and our team will get back to you within 24 hours with tailored recommendations.</p>
+  </div>
+</div>
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:start">
+      <div>
+        <h3 style="margin-bottom:1.5rem">Contact Information</h3>
+        <div style="display:flex;flex-direction:column;gap:1.5rem">
+          <div style="display:flex;gap:1rem;align-items:flex-start">
+            <div style="width:44px;height:44px;background:rgba(10,22,40,.06);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--navy);flex-shrink:0"><i class="fa fa-location-dot"></i></div>
+            <div><div style="font-weight:600;font-size:.9rem;margin-bottom:.25rem">Headquarters</div><div style="font-size:.875rem;color:var(--text-muted)">Sunderland Software City<br>Sunderland, SR1 3HA, UK</div></div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start">
+            <div style="width:44px;height:44px;background:rgba(10,22,40,.06);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--navy);flex-shrink:0"><i class="fa fa-envelope"></i></div>
+            <div><div style="font-weight:600;font-size:.9rem;margin-bottom:.25rem">Email</div><div style="font-size:.875rem;color:var(--text-muted)">info@businessaisolutions.com</div></div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start">
+            <div style="width:44px;height:44px;background:rgba(10,22,40,.06);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--navy);flex-shrink:0"><i class="fa fa-phone"></i></div>
+            <div><div style="font-weight:600;font-size:.9rem;margin-bottom:.25rem">Phone</div><div style="font-size:.875rem;color:var(--text-muted)">+44 191 555 0100</div></div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start">
+            <div style="width:44px;height:44px;background:rgba(10,22,40,.06);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--navy);flex-shrink:0"><i class="fa fa-clock"></i></div>
+            <div><div style="font-weight:600;font-size:.9rem;margin-bottom:.25rem">Response Time</div><div style="font-size:.875rem;color:var(--text-muted)">Within 24 hours,<br>Monday to Friday</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--grey-200);border-radius:12px;padding:2.5rem">
+        <h3 style="margin-bottom:.5rem">Submit Your Enquiry</h3>
+        <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:2rem">All fields marked with * are required.</p>
+        {% if messages %}{% for msg in messages %}<div class="alert alert-{{ msg.tags|default:'success' }}">{{ msg }}</div>{% endfor %}{% endif %}
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              {{ form.name }}
+              {{ form.name.errors }}
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              {{ form.email }}
+              {{ form.email.errors }}
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number *</label>
+              {{ form.phone }}
+              {{ form.phone.errors }}
+            </div>
+            <div class="form-group">
+              <label class="form-label">Company Name *</label>
+              {{ form.company }}
+              {{ form.company.errors }}
+            </div>
+            <div class="form-group">
+              <label class="form-label">Country *</label>
+              {{ form.country }}
+              {{ form.country.errors }}
+            </div>
+            <div class="form-group">
+              <label class="form-label">Job Title *</label>
+              {{ form.job_title }}
+              {{ form.job_title.errors }}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Project / Job Details *</label>
+            {{ form.job_details }}
+            {{ form.job_details.errors }}
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:1rem">
+            <button type="submit" class="btn btn-primary"><i class="fa fa-paper-plane"></i> Submit Enquiry</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

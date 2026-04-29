@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Dashboard{% endblock %} — Admin</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="admin-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-mark">B</div>
+        <div><div style="color:#fff;font-size:.95rem">Business AI</div><span>Admin Panel</span></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">Overview</div>
+        <a href="{% url 'admin_dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}"><i class="fa fa-chart-pie"></i> Dashboard</a>
+        <a href="{% url 'admin_inquiries' %}" class="nav-link {% if 'inquir' in request.resolver_match.url_name %}active{% endif %}"><i class="fa fa-inbox"></i> Inquiries {% if unread_count %}<span class="nav-badge">{{ unread_count }}</span>{% endif %}</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Content</div>
+        <a href="{% url 'admin_services' %}" class="nav-link {% if 'service' in request.resolver_match.url_name %}active{% endif %}"><i class="fa fa-gears"></i> Services</a>
+        <a href="{% url 'admin_projects' %}" class="nav-link {% if 'project' in request.resolver_match.url_name %}active{% endif %}"><i class="fa fa-diagram-project"></i> Projects</a>
+        <a href="{% url 'admin_articles' %}" class="nav-link {% if 'article' in request.resolver_match.url_name %}active{% endif %}"><i class="fa fa-newspaper"></i> Articles</a>
+        <a href="{% url 'admin_events' %}" class="nav-link {% if 'event' in request.resolver_match.url_name %}active{% endif %}"><i class="fa fa-calendar"></i> Events</a>
+        <a href="{% url 'admin_gallery' %}" class="nav-link {% if 'gallery' in request.resolver_match.url_name %}active{% endif %}"><i class="fa fa-images"></i> Gallery</a>
+        <a href="{% url 'admin_feedbacks' %}" class="nav-link {% if 'feedback' in request.resolver_match.url_name %}active{% endif %}"><i class="fa fa-star"></i> Feedback</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Website</div>
+        <a href="{% url 'home' %}" class="nav-link" target="_blank"><i class="fa fa-globe"></i> View Website</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar-sm">{{ request.user.username|first|upper }}</div>
+        <div style="flex:1"><div style="color:rgba(255,255,255,.8);font-weight:500">{{ request.user.username }}</div></div>
+        <a href="{% url 'admin_logout' %}" style="color:rgba(255,255,255,.4);font-size:.85rem" title="Logout"><i class="fa fa-right-from-bracket"></i></a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div class="topbar-title">{% block page_title %}Dashboard{% endblock %}</div>
+      <div class="topbar-right">
+        {% block topbar_actions %}{% endblock %}
+        <a href="{% url 'admin_logout' %}" class="topbar-btn topbar-btn-outline"><i class="fa fa-right-from-bracket"></i> Logout</a>
+      </div>
+    </div>
+    <div class="admin-content">
+      {% if messages %}{% for msg in messages %}<div class="admin-alert admin-alert-{{ msg.tags|default:'success' }}"><i class="fa {% if msg.tags == 'error' %}fa-circle-xmark{% else %}fa-circle-check{% endif %}"></i> {{ msg }}</div>{% endfor %}{% endif %}
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% load static %}
+<script src="{% static 'js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
